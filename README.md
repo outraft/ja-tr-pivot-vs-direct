@@ -257,7 +257,7 @@ python tests/cross_group_check.py theirs.jsonl --source src --fields sys_a sys_b
 
 On our 1012 items: direct 25 names / 13 numbers / 5 length flags, pivot 30 / 14 / 2.
 
-`.github/workflows/ci.yml` checks that no dataset or result files are committed, runs the offline smoke test, checks that the notebook matches `p4/`, and publishes the notebook as an artifact (built without data). It has not run on GitHub yet.
+`.github/workflows/ci.yml` checks that no dataset or result files are committed, runs the offline smoke test, checks that the notebook matches `p4/`, and publishes the notebook as an artifact (built without data). It passed on GitHub on 2026-12-12 (Ubuntu runner, `master`).
 
 ## Status
 
@@ -397,7 +397,7 @@ Outside the deliverables, diagnostic commands filtered console output and shorte
 | N9 | Runtime estimate for the T4 and a full CPU run | **not measured** |
 | N10 | Subtitle file | **not written**; story heuristics tested on synthetic lines only |
 | N12 | Real Gemini API end to end | **not completed:** round 1 returned 4 of 4 and round 2 returned 2 of 4 synthetic items, then the daily limit stopped it (resume worked). Round 3 and analysis of API verdicts never ran |
-| N13 | `.github/workflows/ci.yml` on GitHub | **never run.** Its Python steps passed locally on Windows without torch and the YAML parses; shell steps and the Ubuntu runner are untested. |
+| N13 | `.github/workflows/ci.yml` on GitHub | **passed** on 2026-12-12 (Ubuntu runner, `master`, first push) |
 
 ## Troubleshooting
 
