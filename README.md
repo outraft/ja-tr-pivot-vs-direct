@@ -25,9 +25,8 @@ subtitle lines (optional) ──────────────┘         
 
 ## Results
 
-Computed from `results/`. Where two numbers are shown they are `gemini / claude`.
+Aggregates from the run of 2026-12-10 to 2026-12-12 (Colab T4 for translation, manual judge chats, one reviewer). The `results/` folder itself is not committed because it holds FLORES+ text; rerun the pipeline to regenerate it (see [Run locally](#run-locally)). Where two numbers are shown they are `gemini / claude`.
 
-<!-- RESULTS:START -->
 | Main set (gemini / claude) | Direct | Pivot |
 |---|---|---|
 | BLEU (±95% CI) | 9.43 ±0.75 | 10.44 ±0.73 |
@@ -43,7 +42,6 @@ Computed from `results/`. Where two numbers are shown they are `gemini / claude`
 | κ judge R1↔human, review=class | 0.42 / 0.33 | |
 | κ ↔human, 'review' excluded | 0.51 / 0.40 | |
 | Items reviewed by human | 40 (35 without 'review') | |
-<!-- RESULTS:END -->
 
 ### Findings
 
