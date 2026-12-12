@@ -1,0 +1,5 @@
+torch
+transformers>=4.45,<6
+sacrebleu==2.6.0
+scikit-learn
+google-genai>=3.9,<4   # only for the Gemini judge

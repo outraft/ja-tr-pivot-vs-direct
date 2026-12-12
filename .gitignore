@@ -1,0 +1,40 @@
+# Rule of thumb: commit code and documentation; never commit other people's text,
+# images or judgments, and never commit secrets.
+
+# FLORES+ sentences (CC BY-SA 4.0; its card asks to keep them away from scrapers)
+# and everything derived from them.
+data/
+results/
+reviewer/
+judge_export/
+judge_import/
+# The slides quote test sentences on the example slides.
+*.pptx
+
+# Third-party material: subtitle screenshots and frames are not ours to publish.
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+secrets*.json
+
+# Model weights and caches (NLLB-200 is CC BY-NC 4.0; download it from the Hub)
+*.bin
+*.safetensors
+hf/
+
+# Personal working notes and local tool settings
+.claude/
+
+# Generated local files
+__pycache__/
+.venv/
+*.tmp
+graph_export/
+graph_import/

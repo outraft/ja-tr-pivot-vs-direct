@@ -1,0 +1,60 @@
+# CI: offline tests on SYNTHETIC data. "CD": the notebook as a downloadable artifact.
+# No API keys, no model download, no FLORES data.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: "Install (no torch: the offline test uses a fake translator)"
+        run: pip install "sacrebleu==2.6.0" "scikit-learn" "nbformat"
+
+      - name: No dataset or result files are committed
+        run: |
+          tracked="$(git ls-files data results reviewer judge_export judge_import '*.pptx')"
+          if [ -n "$tracked" ]; then
+            echo "These must not be committed (FLORES+ text):"
+            echo "$tracked"
+            exit 1
+          fi
+
+      - name: Compile
+        run: python -m compileall -q p4 tests tools run.py
+
+      - name: Smoke test (SYNTHETIC)
+        run: python tests/smoke_test.py --keep "$RUNNER_TEMP/synthetic"
+
+      - name: Show the smoke log if the test failed
+        if: failure()
+        run: cat "$RUNNER_TEMP/synthetic/smoke_log.txt" || true
+
+      - name: Notebook is in sync with p4/
+        run: python tools/build_notebook.py --check
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: notebook
+          path: |
+            project4_ja_tr.ipynb
+          if-no-files-found: error
