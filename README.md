@@ -25,7 +25,7 @@ subtitle lines (optional) ──────────────┘         
 
 ## Results
 
-Aggregates from the run of 2026-12-10 to 2026-12-12 (Colab T4 for translation, manual judge chats, one reviewer). The `results/` folder itself is not committed because it holds FLORES+ text; rerun the pipeline to regenerate it (see [Run locally](#run-locally)). Where two numbers are shown they are `gemini / claude`.
+Aggregates from the run of 2026-12-10 to 2026-12-12 (Colab T4 for translation, manual judge chats, one reviewer). The `results/` folder itself is not committed because it holds FLORES+ text; rerun the pipeline to regenerate it (see [Run locally](#run-locally)). The raw numbers behind this table (metrics, judge summaries, panel, kappa, graph check) are in [`results_summary.json`](results_summary.json): aggregates only, no sentences or item ids. Where two numbers are shown they are `gemini / claude`.
 
 | Main set (gemini / claude) | Direct | Pivot |
 |---|---|---|

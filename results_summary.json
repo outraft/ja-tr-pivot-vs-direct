@@ -1,0 +1,564 @@
+{
+ "note": "Aggregate numbers only: no FLORES+ text, no item ids, no per-item verdicts. Run of 2026-12-10 to 2026-12-12. Direction ja->tr, main set 1012 sentences.",
+ "metrics": {
+  "direction": "jpn_Jpan->tur_Latn",
+  "main": {
+   "n": 1012,
+   "ids_unfinished_or_empty": [
+    "512",
+    "778"
+   ],
+   "scores": {
+    "direct": {
+     "bleu": {
+      "score": 9.43365149622625,
+      "printed": "BLEU = 9.43 38.9/13.8/6.0/2.8 (BP = 0.971 ratio = 0.971 hyp_len = 19671 ref_len = 20253)",
+      "signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+     },
+     "chrf++": {
+      "score": 38.442929621742465,
+      "printed": "chrF2++ = 38.44",
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+     }
+    },
+    "pivot": {
+     "bleu": {
+      "score": 10.4405657052462,
+      "printed": "BLEU = 10.44 41.9/15.5/7.1/3.5 (BP = 0.927 ratio = 0.930 hyp_len = 18830 ref_len = 20253)",
+      "signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+     },
+     "chrf++": {
+      "score": 39.952840668101416,
+      "printed": "chrF2++ = 39.95",
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+     }
+    }
+   },
+   "significance": {
+    "bleu": {
+     "p_value": 0.002997002997002997,
+     "direct": {
+      "mean": 9.401913625071813,
+      "ci95_half_width": 0.7531289270038606
+     },
+     "pivot": {
+      "mean": 10.437470383389922,
+      "ci95_half_width": 0.7348901875935709
+     }
+    },
+    "chrf++": {
+     "p_value": 0.000999000999000999,
+     "direct": {
+      "mean": 38.448612213134766,
+      "ci95_half_width": 0.7711391448974609
+     },
+     "pivot": {
+      "mean": 39.96333694458008,
+      "ci95_half_width": 0.7409515380859375
+     }
+    },
+    "n_samples": 1000,
+    "test": "sacrebleu PairedTest, paired bootstrap (bs)"
+   }
+  }
+ },
+ "judges": {
+  "gemini": {
+   "main": {
+    "n": 60,
+    "rounds": {
+     "1": {
+      "counts_by_system": {
+       "direct": 21,
+       "pivot": 29,
+       "tie": 10,
+       "review": 0
+      },
+      "counts_by_position": {
+       "A": 28,
+       "B": 22,
+       "tie": 10,
+       "review": 0
+      },
+      "win_rate": {
+       "direct": 0.35,
+       "pivot": 0.48333333333333334
+      }
+     },
+     "2": {
+      "counts_by_system": {
+       "direct": 21,
+       "pivot": 35,
+       "tie": 4,
+       "review": 0
+      },
+      "counts_by_position": {
+       "A": 30,
+       "B": 26,
+       "tie": 4,
+       "review": 0
+      },
+      "win_rate": {
+       "direct": 0.35,
+       "pivot": 0.5833333333333334
+      }
+     },
+     "3": {
+      "counts_by_system": {
+       "direct": 19,
+       "pivot": 29,
+       "tie": 12,
+       "review": 0
+      },
+      "counts_by_position": {
+       "A": 25,
+       "B": 23,
+       "tie": 12,
+       "review": 0
+      },
+      "win_rate": {
+       "direct": 0.31666666666666665,
+       "pivot": 0.48333333333333334
+      }
+     }
+    },
+    "position_consistency": {
+     "rate": 0.7166666666666667,
+     "consistent": 43,
+     "n": 60,
+     "rate_excluding_review": 0.7166666666666667,
+     "n_excluding_review": 60
+    },
+    "round3_conflicts": {
+     "count": 21
+    }
+   }
+  },
+  "claude": {
+   "main": {
+    "n": 60,
+    "rounds": {
+     "1": {
+      "counts_by_system": {
+       "direct": 18,
+       "pivot": 35,
+       "tie": 6,
+       "review": 1
+      },
+      "counts_by_position": {
+       "A": 21,
+       "B": 32,
+       "tie": 6,
+       "review": 1
+      },
+      "win_rate": {
+       "direct": 0.3,
+       "pivot": 0.5833333333333334
+      }
+     },
+     "2": {
+      "counts_by_system": {
+       "direct": 18,
+       "pivot": 34,
+       "tie": 8,
+       "review": 0
+      },
+      "counts_by_position": {
+       "A": 28,
+       "B": 24,
+       "tie": 8,
+       "review": 0
+      },
+      "win_rate": {
+       "direct": 0.3,
+       "pivot": 0.5666666666666667
+      }
+     },
+     "3": {
+      "counts_by_system": {
+       "direct": 17,
+       "pivot": 35,
+       "tie": 7,
+       "review": 1
+      },
+      "counts_by_position": {
+       "A": 22,
+       "B": 30,
+       "tie": 7,
+       "review": 1
+      },
+      "win_rate": {
+       "direct": 0.2833333333333333,
+       "pivot": 0.5833333333333334
+      }
+     }
+    },
+    "position_consistency": {
+     "rate": 0.8166666666666667,
+     "consistent": 49,
+     "n": 60,
+     "rate_excluding_review": 0.8305084745762712,
+     "n_excluding_review": 59
+    },
+    "round3_conflicts": {
+     "count": 18
+    }
+   }
+  }
+ },
+ "panel": {
+  "judges": [
+   "claude",
+   "gemini"
+  ],
+  "note": "Only two judges: the panel is thin; any disagreement becomes 'review'.",
+  "rounds": {
+   "1": {
+    "pairs": {
+     "claude|gemini": {
+      "n": 60,
+      "agreement": 0.6833333333333333,
+      "kappa": 0.4690265486725663,
+      "redundant": false
+     }
+    },
+    "council_counts": {
+     "pivot": 26,
+     "direct": 14,
+     "review": 19,
+     "tie": 1
+    }
+   },
+   "2": {
+    "pairs": {
+     "claude|gemini": {
+      "n": 60,
+      "agreement": 0.8333333333333334,
+      "kappa": 0.7,
+      "redundant": false
+     }
+    },
+    "council_counts": {
+     "pivot": 32,
+     "direct": 16,
+     "review": 10,
+     "tie": 2
+    }
+   },
+   "3": {
+    "pairs": {
+     "claude|gemini": {
+      "n": 60,
+      "agreement": 0.7166666666666667,
+      "kappa": 0.5316804407713498,
+      "redundant": false
+     }
+    },
+    "council_counts": {
+     "pivot": 26,
+     "direct": 13,
+     "review": 17,
+     "tie": 4
+    }
+   }
+  }
+ },
+ "reviewer_kappa": {
+  "reviewer_problems": {
+   "blank": 0,
+   "invalid": 0,
+   "unknown": 0,
+   "duplicate": 0,
+   "missing_rows": 0
+  },
+  "judges": {
+   "gemini": {
+    "main": {
+     "1": {
+      "n": 40,
+      "agreement": 0.6,
+      "kappa_review_as_class": 0.41871026339691186,
+      "kappa_review_excluded": 0.5138888888888888,
+      "n_review_excluded": 35,
+      "confusion_matrix": {
+       "labels": [
+        "direct",
+        "pivot",
+        "tie",
+        "review"
+       ],
+       "rows": "reviewer",
+       "columns": "judge",
+       "values": [
+        [
+         8,
+         2,
+         2,
+         0
+        ],
+        [
+         1,
+         12,
+         2,
+         0
+        ],
+        [
+         3,
+         1,
+         4,
+         0
+        ],
+        [
+         3,
+         2,
+         0,
+         0
+        ]
+       ]
+      }
+     },
+     "2": {
+      "n": 40,
+      "agreement": 0.575,
+      "kappa_review_as_class": 0.3638914873713751,
+      "kappa_review_excluded": 0.44664031620553357,
+      "n_review_excluded": 35,
+      "confusion_matrix": {
+       "labels": [
+        "direct",
+        "pivot",
+        "tie",
+        "review"
+       ],
+       "rows": "reviewer",
+       "columns": "judge",
+       "values": [
+        [
+         9,
+         3,
+         0,
+         0
+        ],
+        [
+         3,
+         12,
+         0,
+         0
+        ],
+        [
+         3,
+         3,
+         2,
+         0
+        ],
+        [
+         1,
+         3,
+         1,
+         0
+        ]
+       ]
+      }
+     },
+     "3": {
+      "n": 40,
+      "agreement": 0.6,
+      "kappa_review_as_class": 0.4223826714801444,
+      "kappa_review_excluded": 0.5175438596491229,
+      "n_review_excluded": 35,
+      "confusion_matrix": {
+       "labels": [
+        "direct",
+        "pivot",
+        "tie",
+        "review"
+       ],
+       "rows": "reviewer",
+       "columns": "judge",
+       "values": [
+        [
+         9,
+         2,
+         1,
+         0
+        ],
+        [
+         3,
+         10,
+         2,
+         0
+        ],
+        [
+         2,
+         1,
+         5,
+         0
+        ],
+        [
+         1,
+         3,
+         1,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   },
+   "claude": {
+    "main": {
+     "1": {
+      "n": 40,
+      "agreement": 0.55,
+      "kappa_review_as_class": 0.3271028037383178,
+      "kappa_review_excluded": 0.4036697247706422,
+      "n_review_excluded": 35,
+      "confusion_matrix": {
+       "labels": [
+        "direct",
+        "pivot",
+        "tie",
+        "review"
+       ],
+       "rows": "reviewer",
+       "columns": "judge",
+       "values": [
+        [
+         8,
+         3,
+         1,
+         0
+        ],
+        [
+         1,
+         13,
+         1,
+         0
+        ],
+        [
+         5,
+         2,
+         1,
+         0
+        ],
+        [
+         0,
+         4,
+         1,
+         0
+        ]
+       ]
+      }
+     },
+     "2": {
+      "n": 40,
+      "agreement": 0.525,
+      "kappa_review_as_class": 0.29889298892988936,
+      "kappa_review_excluded": 0.36446173800259407,
+      "n_review_excluded": 35,
+      "confusion_matrix": {
+       "labels": [
+        "direct",
+        "pivot",
+        "tie",
+        "review"
+       ],
+       "rows": "reviewer",
+       "columns": "judge",
+       "values": [
+        [
+         7,
+         2,
+         3,
+         0
+        ],
+        [
+         1,
+         13,
+         1,
+         0
+        ],
+        [
+         4,
+         3,
+         1,
+         0
+        ],
+        [
+         2,
+         2,
+         1,
+         0
+        ]
+       ]
+      }
+     },
+     "3": {
+      "n": 40,
+      "agreement": 0.6,
+      "kappa_review_as_class": 0.41338221814848763,
+      "kappa_review_excluded": 0.5405405405405406,
+      "n_review_excluded": 34,
+      "confusion_matrix": {
+       "labels": [
+        "direct",
+        "pivot",
+        "tie",
+        "review"
+       ],
+       "rows": "reviewer",
+       "columns": "judge",
+       "values": [
+        [
+         9,
+         2,
+         1,
+         0
+        ],
+        [
+         0,
+         12,
+         2,
+         1
+        ],
+        [
+         3,
+         2,
+         3,
+         0
+        ],
+        [
+         1,
+         4,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "graph_check": {
+  "sentences": 30,
+  "entities": 47,
+  "found": {
+   "direct": 30,
+   "pivot_final": 34
+  }
+ },
+ "cross_group_check": {
+  "items": 1012,
+  "direct": {
+   "latin": 25,
+   "numbers": 13,
+   "ratio": 5
+  },
+  "pivot_final": {
+   "latin": 30,
+   "numbers": 14,
+   "ratio": 2
+  }
+ }
+}
